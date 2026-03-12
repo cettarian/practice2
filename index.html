@@ -1,0 +1,412 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Start</title>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --bg: #1b0050;
+    --text: #fff;
+    --tile-size: 168px;
+    --tile-gap: 10px;
+    --group-gap: 100px;
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+    position: relative;
+}
+
+#wrapper {
+    height: 100vh;
+    width: max-content;
+    margin: 0 auto;
+    padding: 34px 24px 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 160px;
+    pointer-events: none;
+    background:
+        color(rgba(120, 100, 220, .35))
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 44px;
+}
+
+.header h1 {
+    font-size: 82px;
+    font-weight: 200;
+    letter-spacing: -0.2px;
+}
+
+.user-block {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 32px;
+    font-weight: 300;
+}
+
+.user-avatar {
+    width: 68px;
+    height: 68px;
+    background: #8c8c8c;
+    border-radius: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.tiles-area {
+    display: flex;
+    gap: var(--group-gap);
+    align-items: start;
+    width: max-content;
+    margin: 0 auto;
+}
+
+.tiles-left {
+    display: grid;
+    grid-template-columns: repeat(6, var(--tile-size));
+    grid-template-rows: repeat(4, var(--tile-size));
+    gap: var(--tile-gap);
+    width: max-content;
+}
+
+.tiles-right {
+    display: grid;
+    grid-template-columns: repeat(2, var(--tile-size));
+    grid-template-rows: repeat(4, var(--tile-size));
+    gap: var(--tile-gap);
+    width: max-content;
+}
+
+.tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.tile-icon {
+    font-size: 86px;
+    margin-bottom: 14px;
+    line-height: 1;
+}
+
+.tile-label {
+    font-size: 22px;
+    font-weight: 400;
+    position: absolute;
+    bottom: 12px;
+    left: 14px;
+    text-align: left;
+    width: calc(100% - 28px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tile.wide { grid-column: span 2; }
+
+.tile.right-small .tile-icon {
+    font-size: 62px;
+    margin-bottom: 6px;
+}
+
+.tile.right-small .tile-label {
+    bottom: 12px;
+    left: 14px;
+}
+
+.tile.compact .tile-icon {
+    font-size: 64px;
+    margin-bottom: 10px;
+}
+
+.tile.compact .tile-label {
+    font-size: 16px;
+    bottom: 12px;
+    left: 14px;
+    width: calc(100% - 28px);
+}
+
+.tile.compact .ie-icon {
+    font-size: 76px;
+}
+
+.t-travel .tile-icon {
+    font-size: 60px;
+    margin-top: -4px;
+}
+
+.tile .badge {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    background: rgba(0,0,0,.2);
+    font-size: 14px;
+    padding: 2px 7px;
+    border-radius: 2px;
+}
+
+.t-mail     { background: #0088b0; }
+.t-calendar { background: #5b42b7; }
+.t-ie       { background: #2d83d8; }
+.t-store    { background: #00a300; }
+.t-people   { background: #e3530f; }
+.t-photos   { background: #00a9bd; }
+.t-maps     { background: #8b15b9; }
+.t-skydrive { background: #2d65cc; }
+.t-msg      { background: #aa00b8; }
+.t-finance  { background: #08af00; }
+.t-sports   { background: #6a49c8; }
+.t-games    { background: #07a40a; }
+.t-camera   { background: #b300b7; }
+.t-weather  { background: #2b84e2; }
+.t-news     { background: #b41652; }
+.t-music    { background: #dd5a20; }
+.t-video    { background: #cd244c; }
+
+.t-bing {
+    background: linear-gradient(160deg, #8ca233 0%, #567927 40%, #3f6521 70%, #30531a 100%);
+    position: relative;
+}
+
+.t-bing::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: -10%;
+    width: 120%;
+    height: 55%;
+    background: radial-gradient(ellipse at 30% 100%, #3a6a15 0%, transparent 70%),
+                radial-gradient(ellipse at 70% 100%, #2e5812 0%, transparent 60%);
+    border-radius: 50% 50% 0 0;
+}
+
+.t-bing::after {
+    content: '';
+    position: absolute;
+    top: 15%;
+    right: 15%;
+    width: 30%;
+    height: 20%;
+    background: rgba(255,220,100,.15);
+    border-radius: 50%;
+    filter: blur(8px);
+}
+
+.t-travel { background: #0f9fb6; }
+
+.t-desktop {
+    background: linear-gradient(to bottom, #5ba7d6 0%, #3770b8 60%, #2e5c95 100%);
+    position: relative;
+}
+
+.t-desktop::before {
+    content: '\1F33C';
+    position: absolute;
+    font-size: 44px;
+    bottom: 18px;
+    left: 14px;
+    transform: rotate(-8deg);
+}
+
+.t-desktop::after {
+    content: '\1F33C';
+    position: absolute;
+    font-size: 28px;
+    bottom: 30px;
+    left: 52px;
+    opacity: .7;
+    transform: rotate(12deg);
+}
+
+.ie-icon {
+    font-size: 82px;
+    font-weight: 600;
+    font-style: italic;
+    color: #fff;
+}
+
+
+.label-shadow { text-shadow: 0 1px 3px rgba(0,0,0,.4); }
+.label-shadow-soft { text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+
+.weather-temp {
+    font-size: 22px;
+    font-weight: 200;
+    margin-top: 2px;
+}
+
+.t-mail     { grid-column: 1 / span 2; grid-row: 1; }
+.t-calendar { grid-column: 3 / span 2; grid-row: 1; }
+.t-ie       { grid-column: 5; grid-row: 1; }
+.t-store    { grid-column: 6; grid-row: 1; }
+
+.t-people   { grid-column: 1 / span 2; grid-row: 2; }
+.t-photos   { grid-column: 3 / span 2; grid-row: 2; }
+.t-maps     { grid-column: 5; grid-row: 2; }
+.t-skydrive { grid-column: 6; grid-row: 2; }
+
+.t-msg      { grid-column: 1 / span 2; grid-row: 3; }
+.t-finance  { grid-column: 3 / span 2; grid-row: 3; }
+.t-sports   { grid-column: 5 / span 2; grid-row: 3; }
+
+.t-desktop  { grid-column: 1 / span 2; grid-row: 4; }
+.t-weather  { grid-column: 3 / span 2; grid-row: 4; }
+.t-news     { grid-column: 5 / span 2; grid-row: 4; }
+.t-bing     { grid-column: 1 / -1; grid-row: 1; }
+.t-travel   { grid-column: 1 / -1; grid-row: 2; }
+.t-games    { grid-column: 1; grid-row: 3; }
+.t-camera   { grid-column: 2; grid-row: 3; }
+.t-music    { grid-column: 1; grid-row: 4; }
+.t-video    { grid-column: 2; grid-row: 4; }
+</style>
+</head>
+<body>
+
+<div id="wrapper">
+    <div class="header">
+        <h1>Start</h1>
+        <div class="user-block">
+            User
+            <div class="user-avatar">&#128100;</div>
+        </div>
+    </div>
+
+    <div class="tiles-area">
+        <div class="tiles-left">
+            <div class="tile wide t-mail">
+                <div class="tile-icon">&#9993;</div>
+                <span class="tile-label">Mail</span>
+            </div>
+
+            <div class="tile wide t-calendar">
+                <div class="tile-icon">&#128197;</div>
+                <span class="tile-label">Calendar</span>
+            </div>
+
+            <div class="tile compact t-ie">
+                <div class="ie-icon">e</div>
+                <span class="tile-label">Internet Explorer</span>
+            </div>
+
+            <div class="tile compact t-store">
+                <div class="tile-icon">&#128722;</div>
+                <span class="tile-label">Store</span>
+            </div>
+
+            <div class="tile wide t-people">
+                <div class="tile-icon">&#128101;</div>
+                <span class="tile-label">People</span>
+            </div>
+
+            <div class="tile wide t-photos">
+                <div class="tile-icon">&#128444;</div>
+                <span class="tile-label">Photos</span>
+            </div>
+
+            <div class="tile compact t-maps">
+                <div class="tile-icon">&#128506;</div>
+                <span class="tile-label">Maps</span>
+            </div>
+
+            <div class="tile compact t-skydrive">
+                <div class="tile-icon">&#9729;</div>
+                <span class="tile-label">SkyDrive</span>
+            </div>
+
+            <div class="tile wide t-msg">
+                <div class="tile-icon">&#128172;</div>
+                <span class="tile-label">Messaging</span>
+            </div>
+
+            <div class="tile wide t-finance">
+                <div class="tile-icon">&#128200;</div>
+                <span class="tile-label">Finance</span>
+            </div>
+
+            <div class="tile wide t-sports">
+                <div class="tile-icon">&#127942;</div>
+                <span class="tile-label">Sports</span>
+            </div>
+
+            <div class="tile wide t-desktop">
+                <span class="tile-label label-shadow-soft">Desktop</span>
+            </div>
+
+            <div class="tile wide t-weather">
+                <div class="tile-icon">&#127780;</div>
+                <span class="tile-label">Weather</span>
+            </div>
+
+            <div class="tile wide t-news">
+                <div class="tile-icon">&#128240;</div>
+                <span class="tile-label">News</span>
+            </div>
+        </div>
+
+        <div class="tiles-right">
+            <div class="tile t-bing">
+                <span class="tile-label label-shadow">Bing</span>
+            </div>
+
+            <div class="tile t-travel">
+                <div class="tile-icon">&#9992;</div>
+                <span class="tile-label">Travel</span>
+            </div>
+
+            <div class="tile compact right-small t-games">
+                <div class="tile-icon">&#127918;</div>
+                <span class="tile-label">Games</span>
+            </div>
+
+            <div class="tile compact right-small t-camera">
+                <div class="tile-icon">&#128247;</div>
+                <span class="tile-label">Camera</span>
+            </div>
+
+            <div class="tile compact right-small t-music">
+                <div class="tile-icon">&#127911;</div>
+                <span class="tile-label">Music</span>
+            </div>
+
+            <div class="tile compact right-small t-video">
+                <div class="tile-icon">&#127916;</div>
+                <span class="tile-label">Video</span>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
